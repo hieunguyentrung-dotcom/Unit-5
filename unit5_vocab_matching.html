@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 – Vocabulary Matching | ESP Construction</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Serif+Display&display=swap');
+
+  :root {
+    --bg: #F7F5F0;
+    --card: #FFFFFF;
+    --orange: #D4521A;
+    --orange-light: #F2E4DA;
+    --navy: #1C2B3A;
+    --navy-mid: #2E4057;
+    --text: #2C2C2C;
+    --muted: #7A7A7A;
+    --border: #E2DDD6;
+    --green: #2E7D52;
+    --green-bg: #EAF4EE;
+    --green-border: #A8D5BC;
+    --red: #C0392B;
+    --red-bg: #FDEDEC;
+    --red-border: #F0B8B3;
+    --yellow: #E8A020;
+    --yellow-bg: #FEF6E4;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .unit-badge {
+    background: var(--orange);
+    color: #fff;
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    width: 46px; height: 46px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .header-text h1 { font-family: 'DM Serif Display', serif; color: #fff; font-size: 18px; font-weight: 400; }
+  .header-text p { color: #A8B4C0; font-size: 12px; }
+  .header-score {
+    margin-left: auto;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 6px 18px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .header-score span { color: var(--orange); font-size: 18px; }
+
+  /* SECTION TABS */
+  .nav-tabs {
+    background: var(--navy-mid);
+    display: flex;
+    gap: 4px;
+    padding: 8px 32px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .nav-tab {
+    background: none;
+    border: none;
+    color: #A8B4C0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav-tab.active { background: var(--orange); color: #fff; }
+  .nav-tab .check-mark {
+    display: none;
+    position: absolute;
+    top: -4px; right: -4px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 50%;
+    width: 16px; height: 16px;
+    font-size: 9px;
+    align-items: center; justify-content: center;
+  }
+  .nav-tab.done .check-mark { display: flex; }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  .section-panel { display: none; animation: fadeIn 0.25s ease; }
+  .section-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .dot { width: 10px; height: 10px; background: var(--orange); border-radius: 50%; flex-shrink: 0; }
+  .section-sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; padding-left: 20px; }
+
+  .section-stats {
+    display: flex; gap: 10px; align-items: center;
+  }
+  .stat-pill {
+    background: var(--orange-light);
+    color: var(--orange);
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .stat-pill.green { background: var(--green-bg); color: var(--green); }
+
+  /* INSTRUCTION */
+  .instruction {
+    background: #EEF0F6;
+    border-left: 3px solid var(--navy-mid);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--navy-mid);
+  }
+
+  /* MATCHING ARENA */
+  .match-arena {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .match-col-header {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+
+  .match-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+    user-select: none;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    line-height: 1.4;
+    position: relative;
+  }
+  .match-card:hover:not(.matched):not(.disabled) {
+    border-color: var(--orange);
+    background: var(--orange-light);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(212,82,26,0.15);
+  }
+  .match-card.selected {
+    border-color: var(--orange);
+    background: var(--orange-light);
+    box-shadow: 0 0 0 3px rgba(212,82,26,0.2);
+  }
+  .match-card.matched {
+    border-color: var(--green-border);
+    background: var(--green-bg);
+    cursor: default;
+  }
+  .match-card.matched::after {
+    content: "✓";
+    position: absolute;
+    right: 12px;
+    color: var(--green);
+    font-weight: 700;
+  }
+  .match-card.wrong {
+    border-color: var(--red-border);
+    background: var(--red-bg);
+    animation: shake 0.35s;
+  }
+  .match-card.disabled { opacity: 0.45; cursor: default; pointer-events: none; }
+
+  .en-card { font-weight: 500; color: var(--navy); }
+  .vi-card { font-style: italic; color: #5A6B7A; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 20px;
+    height: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), #E87B3A);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+
+  /* RESULT PANEL */
+  .result-panel {
+    display: none;
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 30px 28px;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease;
+  }
+  .result-panel.visible { display: block; }
+  .result-emoji { font-size: 48px; margin-bottom: 10px; }
+  .result-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: #fff; margin-bottom: 6px; }
+  .result-sub { color: #A8B4C0; font-size: 14px; margin-bottom: 20px; }
+  .result-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 8px 28px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    font-family: 'DM Serif Display', serif;
+  }
+  .result-mistakes {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    text-align: left;
+    display: none;
+  }
+  .result-mistakes.has-mistakes { display: block; }
+  .result-mistakes h4 { color: #E8C97A; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .mistake-item { color: #C8D4DF; font-size: 13px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .mistake-item:last-child { border: none; }
+  .mistake-item .wrong-ans { color: #F0908A; text-decoration: line-through; font-style: italic; }
+  .mistake-item .right-ans { color: #7DDBA9; font-weight: 600; }
+
+  .action-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .action-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .action-btn.primary { background: var(--orange); color: #fff; }
+  .action-btn.primary:hover { background: #B8441A; }
+  .action-btn.secondary { background: rgba(255,255,255,0.12); color: #fff; }
+  .action-btn.secondary:hover { background: rgba(255,255,255,0.2); }
+  .action-btn.navy { background: var(--navy); color: #fff; border: 1.5px solid rgba(255,255,255,0.2); }
+
+  /* MISTAKE MODE - review */
+  .review-list { margin-top: 12px; }
+  .review-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fff;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .review-row .en { font-weight: 600; color: var(--navy); min-width: 180px; }
+  .review-row .arrow { color: var(--muted); }
+  .review-row .vi { color: #5A6B7A; font-style: italic; }
+
+  /* TROPHY BAR */
+  .trophy-bar {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .trophy-icon { font-size: 32px; }
+  .trophy-text h3 { color: #fff; font-family: 'DM Serif Display', serif; font-size: 18px; }
+  .trophy-text p { color: #A8B4C0; font-size: 13px; }
+  .trophy-sections { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .section-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: #A8B4C0;
+    white-space: nowrap;
+  }
+  .section-chip.done { background: var(--green); border-color: var(--green); color: #fff; }
+
+  /* RESPONSIVE */
+  @media(max-width: 640px) {
+    .match-arena { grid-template-columns: 1fr; }
+    .nav-tabs { padding: 8px 12px; }
+    main { padding: 16px 12px 80px; }
+    .site-header { padding: 0 16px; }
+    .header-score { display: none; }
+    .trophy-bar { flex-direction: column; align-items: flex-start; }
+    .trophy-sections { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="unit-badge">5</div>
+  <div class="header-text">
+    <h1>Vocabulary Matching</h1>
+    <p>Design and Planning · pp. 18–23</p>
+  </div>
+  <div class="header-score">Total: <span id="totalScore">0</span> / 71</div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('mapping',this)">📍 Mapping <span class="check-mark">✓</span></button>
+  <button class="nav-tab" onclick="showSection('sketch',this)">✏️ Sketch & Drawings <span class="check-mark">✓</span></button>
+  <button class="nav-tab" onclick="showSection('autocad',this)">🖥️ AutoCAD <span class="check-mark">✓</span></button>
+  <button class="nav-tab" onclick="showSection('rendering',this)">🏙️ Rendering <span class="check-mark">✓</span></button>
+  <button class="nav-tab" onclick="showSection('town',this)">🏛️ Town Planning <span class="check-mark">✓</span></button>
+  <button class="nav-tab" onclick="showSection('masterplan',this)">📋 Master Plan <span class="check-mark">✓</span></button>
+</nav>
+
+<main>
+
+  <!-- TROPHY / PROGRESS OVERVIEW -->
+  <div class="trophy-bar" id="trophyBar">
+    <div class="trophy-icon">🎯</div>
+    <div class="trophy-text">
+      <h3>Unit 5 Vocabulary Practice</h3>
+      <p>Match each English term with its Vietnamese meaning</p>
+    </div>
+    <div class="trophy-sections" id="trophyChips">
+      <span class="section-chip" id="chip_mapping">📍 Mapping</span>
+      <span class="section-chip" id="chip_sketch">✏️ Sketch</span>
+      <span class="section-chip" id="chip_autocad">🖥️ AutoCAD</span>
+      <span class="section-chip" id="chip_rendering">🏙️ Rendering</span>
+      <span class="section-chip" id="chip_town">🏛️ Town</span>
+      <span class="section-chip" id="chip_masterplan">📋 Master Plan</span>
+    </div>
+  </div>
+
+  <!-- SECTIONS (generated by JS) -->
+  <div class="section-panel active" id="sec_mapping"></div>
+  <div class="section-panel" id="sec_sketch"></div>
+  <div class="section-panel" id="sec_autocad"></div>
+  <div class="section-panel" id="sec_rendering"></div>
+  <div class="section-panel" id="sec_town"></div>
+  <div class="section-panel" id="sec_masterplan"></div>
+
+</main>
+
+<script>
+// ===================== DATA =====================
+const VOCAB = {
+  mapping: {
+    label: "Mapping",
+    icon: "📍",
+    page: "pp. 18",
+    words: [
+      ["cartographer","người vẽ bản đồ"],
+      ["landform","địa hình"],
+      ["elevation","độ cao so với mực nước biển"],
+      ["hypsometric tint","màu sắc thể hiện độ cao"],
+      ["topographic","thuộc về địa hình"],
+      ["contour","đường đồng mức"],
+      ["thematic map","bản đồ chuyên đề"],
+      ["population density","mật độ dân số"],
+      ["photogrammetry","phép đo ảnh lập thể"],
+      ["coordinate","tọa độ"],
+      ["archaeological","thuộc về khảo cổ học"],
+    ]
+  },
+  sketch: {
+    label: "Sketch & Working Drawings",
+    icon: "✏️",
+    page: "pp. 19",
+    words: [
+      ["sketch design","thiết kế phác thảo"],
+      ["design development","phát triển thiết kế"],
+      ["working drawing","bản vẽ thi công"],
+      ["architectural drawing","bản vẽ kiến trúc"],
+      ["schedule","bảng thống kê tài liệu"],
+      ["specification","bản thông số kỹ thuật"],
+      ["building consent","giấy phép xây dựng"],
+      ["assembly","quá trình lắp ráp"],
+      ["consultant","chuyên gia tư vấn"],
+      ["parametric","thuộc về tham số"],
+      ["solid modelling","mô hình hóa vật thể rắn"],
+      ["guesswork","sự ước đoán / đoán mò"],
+      ["demanding","đòi hỏi cao / phức tạp"],
+    ]
+  },
+  autocad: {
+    label: "AutoCAD",
+    icon: "🖥️",
+    page: "pp. 20",
+    words: [
+      ["Computer-Aided Design","thiết kế có sự hỗ trợ của máy tính"],
+      ["draftsman","thợ vẽ kỹ thuật"],
+      ["drafting technique","kỹ thuật vẽ bản thảo"],
+      ["documentation","tài liệu kỹ thuật"],
+      ["automotive","thuộc về ngành ô tô"],
+      ["shipbuilding","đóng tàu"],
+      ["aerospace","hàng không vũ trụ"],
+      ["prosthetics","chi giả / bộ phận giả"],
+      ["Environmental Impact Report","báo cáo tác động môi trường"],
+      ["digitising tablet","bảng số hóa"],
+      ["design cycle","chu trình thiết kế"],
+    ]
+  },
+  rendering: {
+    label: "Rendering",
+    icon: "🏙️",
+    page: "pp. 21",
+    words: [
+      ["rendering","kết xuất hình ảnh"],
+      ["visual perception","nhận thức thị giác"],
+      ["architectural illustrator","họa sĩ minh họa kiến trúc"],
+      ["animation","hoạt ảnh"],
+      ["three-dimensional model","mô hình ba chiều"],
+      ["scene file","tệp cảnh dữ liệu"],
+      ["geometry","hình học"],
+      ["viewpoint","góc nhìn"],
+      ["shading","tạo bóng / phối bóng"],
+      ["life-like","chân thực / giống thật"],
+      ["real estate","bất động sản"],
+      ["pre-rendering","kết xuất trước"],
+      ["real-time rendering","kết xuất thời gian thực"],
+      ["open-source","mã nguồn mở"],
+    ]
+  },
+  town: {
+    label: "Town Planning",
+    icon: "🏛️",
+    page: "pp. 22",
+    words: [
+      ["nomadic","du mục"],
+      ["settlement","khu định cư"],
+      ["commerce","thương mại"],
+      ["defence","phòng thủ"],
+      ["surplus","thặng dư / dư thừa"],
+      ["paved","được lát đường"],
+      ["rational","hợp lý / có lý trí"],
+      ["fortress","pháo đài"],
+      ["abbey","tu viện"],
+      ["defensible","có thể phòng thủ được"],
+      ["Renaissance","thời kỳ Phục hưng"],
+      ["radial","tỏa ra từ trung tâm"],
+    ]
+  },
+  masterplan: {
+    label: "Master Plan",
+    icon: "📋",
+    page: "pp. 23",
+    words: [
+      ["master plan","quy hoạch tổng thể"],
+      ["aspiration","khát vọng / mục tiêu"],
+      ["integrated","tích hợp / toàn diện"],
+      ["legislative body","cơ quan lập pháp"],
+      ["sanitation","vệ sinh môi trường"],
+      ["zoning","phân vùng quy hoạch"],
+      ["funding","nguồn tài trợ / kinh phí"],
+      ["neighbourhood","khu dân cư / vùng lân cận"],
+      ["survey","khảo sát"],
+      ["transportation","giao thông vận tải"],
+    ]
+  }
+};
+
+// ===================== STATE =====================
+const state = {};
+Object.keys(VOCAB).forEach(id => {
+  state[id] = { selectedEn: null, selectedVi: null, matched: new Set(), mistakes: [], attempts: 0, done: false, totalScore: 0 };
+});
+
+let globalScore = 0;
+
+// ===================== UTILS =====================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ===================== BUILD SECTIONS =====================
+function buildSection(secId) {
+  const data = VOCAB[secId];
+  const s = state[secId];
+  const container = document.getElementById("sec_" + secId);
+
+  // Shuffle both columns independently
+  const enItems = shuffle(data.words.map((w,i) => ({en: w[0], vi: w[1], idx: i})));
+  const viItems = shuffle(data.words.map((w,i) => ({en: w[0], vi: w[1], idx: i})));
+
+  // Store shuffled order
+  s.enOrder = enItems;
+  s.viOrder = viItems;
+  s.matched = new Set();
+  s.mistakes = [];
+  s.selectedEn = null;
+  s.selectedVi = null;
+  s.attempts = 0;
+
+  const total = data.words.length;
+
+  container.innerHTML = `
+    <div class="section-header">
+      <div class="section-title"><span class="dot"></span>${data.icon} ${data.label}</div>
+      <div class="section-stats">
+        <span class="stat-pill" id="${secId}_progress">0 / ${total}</span>
+      </div>
+    </div>
+    <p class="section-sub">${data.page} · ${total} từ vựng</p>
+
+    <div class="instruction">
+      💡 <strong>Hướng dẫn:</strong> Click chọn một từ tiếng Anh (cột trái), sau đó click nghĩa tiếng Việt tương ứng (cột phải).
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="${secId}_bar" style="width:0%"></div>
+    </div>
+
+    <div class="match-arena">
+      <div>
+        <div class="match-col-header">🇬🇧 English</div>
+        <div class="match-col" id="${secId}_en">
+          ${enItems.map(item => `
+            <div class="match-card en-card" id="${secId}_en_${item.idx}" onclick="selectCard('${secId}','en',${item.idx})">
+              ${item.en}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="match-col-header">🇻🇳 Tiếng Việt</div>
+        <div class="match-col" id="${secId}_vi">
+          ${viItems.map(item => `
+            <div class="match-card vi-card" id="${secId}_vi_${item.idx}" onclick="selectCard('${secId}','vi',${item.idx})">
+              ${item.vi}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div class="result-panel" id="${secId}_result">
+      <div class="result-emoji" id="${secId}_result_emoji">🎉</div>
+      <div class="result-title" id="${secId}_result_title">Xuất sắc!</div>
+      <div class="result-sub" id="${secId}_result_sub">Bạn đã hoàn thành tất cả ${total} từ vựng</div>
+      <div class="result-score" id="${secId}_result_score">${total} / ${total}</div>
+      <div class="result-mistakes" id="${secId}_result_mistakes">
+        <h4>📌 Từ cần ôn lại</h4>
+        <div id="${secId}_mistake_list"></div>
+      </div>
+      <div class="action-btns">
+        <button class="action-btn primary" onclick="restartSection('${secId}')">↺ Chơi lại</button>
+        <button class="action-btn secondary" onclick="reviewSection('${secId}')">📖 Xem tất cả nghĩa</button>
+      </div>
+    </div>
+
+    <div id="${secId}_review" style="display:none;">
+      <div class="section-title" style="font-size:16px;margin-bottom:12px;"><span class="dot"></span>Bảng từ vựng đầy đủ</div>
+      <div class="review-list">
+        ${data.words.map(w => `
+          <div class="review-row">
+            <span class="en">${w[0]}</span>
+            <span class="arrow">→</span>
+            <span class="vi">${w[1]}</span>
+          </div>
+        `).join("")}
+      </div>
+      <button class="action-btn primary" onclick="restartSection('${secId}')" style="margin-top:16px;">↺ Luyện tập lại</button>
+    </div>
+  `;
+}
+
+// ===================== INTERACTION =====================
+function selectCard(secId, col, idx) {
+  const s = state[secId];
+  if (s.matched.has(idx)) return;
+  if (s.done) return;
+
+  // Deselect same column if already selected
+  if (col === "en") {
+    if (s.selectedEn !== null) {
+      document.getElementById(`${secId}_en_${s.selectedEn}`).classList.remove("selected");
+    }
+    s.selectedEn = idx;
+    document.getElementById(`${secId}_en_${idx}`).classList.add("selected");
+  } else {
+    if (s.selectedVi !== null) {
+      document.getElementById(`${secId}_vi_${s.selectedVi}`).classList.remove("selected");
+    }
+    s.selectedVi = idx;
+    document.getElementById(`${secId}_vi_${idx}`).classList.add("selected");
+  }
+
+  // If both selected, check match
+  if (s.selectedEn !== null && s.selectedVi !== null) {
+    checkMatch(secId);
+  }
+}
+
+function checkMatch(secId) {
+  const s = state[secId];
+  const enIdx = s.selectedEn;
+  const viIdx = s.selectedVi;
+
+  const enEl = document.getElementById(`${secId}_en_${enIdx}`);
+  const viEl = document.getElementById(`${secId}_vi_${viIdx}`);
+
+  s.attempts++;
+
+  if (enIdx === viIdx) {
+    // CORRECT
+    enEl.classList.remove("selected"); enEl.classList.add("matched");
+    viEl.classList.remove("selected"); viEl.classList.add("matched");
+    s.matched.add(enIdx);
+
+    // Update progress
+    const total = VOCAB[secId].words.length;
+    const done = s.matched.size;
+    document.getElementById(`${secId}_progress`).textContent = `${done} / ${total}`;
+    document.getElementById(`${secId}_bar`).style.width = `${(done/total)*100}%`;
+
+    if (done === total) {
+      setTimeout(() => showResult(secId), 400);
+    }
+  } else {
+    // WRONG
+    enEl.classList.remove("selected"); enEl.classList.add("wrong");
+    viEl.classList.remove("selected"); viEl.classList.add("wrong");
+
+    // Record mistake
+    const enWord = VOCAB[secId].words[enIdx][0];
+    const enVi   = VOCAB[secId].words[enIdx][1];
+    const viWord = VOCAB[secId].words[viIdx][1];
+    const alreadyRecorded = s.mistakes.find(m => m.idx === enIdx);
+    if (!alreadyRecorded) {
+      s.mistakes.push({ idx: enIdx, en: enWord, correct: enVi, wrong: viWord });
+    }
+
+    setTimeout(() => {
+      enEl.classList.remove("wrong");
+      viEl.classList.remove("wrong");
+    }, 600);
+  }
+
+  s.selectedEn = null;
+  s.selectedVi = null;
+}
+
+function showResult(secId) {
+  const s = state[secId];
+  const total = VOCAB[secId].words.length;
+  const mistakes = s.mistakes.length;
+  const correct = total - mistakes;
+  const pct = Math.round((correct / total) * 100);
+
+  s.done = true;
+
+  // Mark tab done
+  const tabs = document.querySelectorAll(".nav-tab");
+  const sectionOrder = ["mapping","sketch","autocad","rendering","town","masterplan"];
+  const tabIdx = sectionOrder.indexOf(secId);
+  if (tabIdx >= 0) tabs[tabIdx].classList.add("done");
+  document.getElementById("chip_" + secId).classList.add("done");
+
+  // Update global score
+  globalScore += correct;
+  document.getElementById("totalScore").textContent = globalScore;
+
+  // Result panel
+  const panel = document.getElementById(`${secId}_result`);
+  const emojiEl = document.getElementById(`${secId}_result_emoji`);
+  const titleEl = document.getElementById(`${secId}_result_title`);
+  const subEl   = document.getElementById(`${secId}_result_sub`);
+  const scoreEl = document.getElementById(`${secId}_result_score`);
+
+  if (pct === 100) {
+    emojiEl.textContent = "🏆"; titleEl.textContent = "Hoàn hảo!";
+    subEl.textContent = `Bạn ghép đúng tất cả ${total} từ mà không mắc lỗi!`;
+  } else if (pct >= 80) {
+    emojiEl.textContent = "⭐"; titleEl.textContent = "Rất tốt!";
+    subEl.textContent = `Bạn đã hoàn thành ${total} từ vựng.`;
+  } else if (pct >= 60) {
+    emojiEl.textContent = "💪"; titleEl.textContent = "Khá tốt!";
+    subEl.textContent = `Hãy ôn lại các từ bên dưới nhé.`;
+  } else {
+    emojiEl.textContent = "📚"; titleEl.textContent = "Cần ôn luyện thêm!";
+    subEl.textContent = `Hãy xem lại bảng từ vựng đầy đủ.`;
+  }
+  scoreEl.textContent = `${correct} / ${total}`;
+
+  // Mistakes list
+  const mistakeBlock = document.getElementById(`${secId}_result_mistakes`);
+  const mistakeList  = document.getElementById(`${secId}_mistake_list`);
+  if (mistakes > 0) {
+    mistakeBlock.classList.add("has-mistakes");
+    mistakeList.innerHTML = s.mistakes.map(m => `
+      <div class="mistake-item">
+        <strong>${m.en}</strong> → <span class="right-ans">${m.correct}</span>
+      </div>
+    `).join("");
+  }
+
+  panel.classList.add("visible");
+
+  // Hide arena
+  document.querySelector(`#sec_${secId} .match-arena`).style.display = "none";
+  document.querySelector(`#sec_${secId} .progress-bar-wrap`).style.display = "none";
+}
+
+function restartSection(secId) {
+  // Reset global score contribution
+  const total = VOCAB[secId].words.length;
+  const s = state[secId];
+  const mistakes = s.mistakes.length;
+  const prevCorrect = total - mistakes;
+  globalScore = Math.max(0, globalScore - prevCorrect);
+  document.getElementById("totalScore").textContent = globalScore;
+
+  // Undo done chip / tab
+  document.getElementById("chip_" + secId).classList.remove("done");
+  const sectionOrder = ["mapping","sketch","autocad","rendering","town","masterplan"];
+  const tabIdx = sectionOrder.indexOf(secId);
+  if (tabIdx >= 0) document.querySelectorAll(".nav-tab")[tabIdx].classList.remove("done");
+
+  // Rebuild
+  buildSection(secId);
+}
+
+function reviewSection(secId) {
+  document.querySelector(`#sec_${secId} .match-arena`).style.display = "none";
+  document.querySelector(`#sec_${secId} .progress-bar-wrap`).style.display = "none";
+  document.getElementById(`${secId}_result`).classList.remove("visible");
+  document.getElementById(`${secId}_review`).style.display = "block";
+}
+
+// ===================== NAV =====================
+function showSection(id, btn) {
+  document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("sec_" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+// ===================== INIT =====================
+Object.keys(VOCAB).forEach(id => buildSection(id));
+</script>
+</body>
+</html>
